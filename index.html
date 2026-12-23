@@ -4,163 +4,207 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Publisher Dashboard | PublishMedia</title>
+  <title>PublishMedia | Publisher Dashboard</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <aside class="sidebar">
-    <a class="logo" href="#">Publish<span>Media</span></a>
-    <p class="side-label">WORKSPACE</p>
-    <a class="nav active" href="#">▦ &nbsp; Dashboard</a>
-    <a class="nav" href="#websites">▣ &nbsp; My Websites</a>
-    <a class="nav" href="#add-website">＋ &nbsp; Add Website</a>
-    <a class="nav" href="#">▤ &nbsp; Orders</a>
-    <a class="nav" href="#">＄ &nbsp; Earnings</a>
-    <div class="side-bottom">
-      <p class="side-label">ACCOUNT</p>
-      <a class="nav" href="#">⚙ &nbsp; Settings</a>
-      <div class="profile">
-        <div class="avatar">P</div>
-        <div><strong>Publisher</strong><small>Publisher Account</small></div>
-      </div>
-    </div>
-  </aside>
 
-  <main class="main">
-    <header class="topbar">
-      <div>
-        <p class="eyebrow">PUBLISHER PANEL</p>
-        <h1>Dashboard</h1>
-      </div>
-      <div class="top-right">
-        <span class="status-dot"></span> Account active
-        <div class="avatar">P</div>
-      </div>
-    </header>
+  <!-- Authentication -->
+  <section class="auth-screen" id="authScreen">
+    <div class="auth-card">
+      <a class="logo" href="#">Publish<span>Media</span></a>
+      <p class="eyebrow">PUBLISHER ACCOUNT</p>
+      <h1 id="authTitle">Welcome back</h1>
+      <p class="muted" id="authDescription">Login to manage your publishing business.</p>
 
-    <section class="welcome">
-      <div>
-        <p class="eyebrow light">WELCOME TO PUBLISHMEDIA</p>
-        <h2>Grow your publishing business.</h2>
-        <p>Add your websites, manage orders and connect with advertisers.</p>
-      </div>
-      <a class="primary-btn" href="#add-website">＋ Add Website</a>
-    </section>
-
-    <section class="stats">
-      <article class="stat-card">
-        <span>Total Websites</span>
-        <strong id="totalWebsites">0</strong>
-        <small>Your added websites</small>
-      </article>
-      <article class="stat-card">
-        <span>Verified Websites</span>
-        <strong id="verifiedWebsites">0</strong>
-        <small>Ownership confirmed</small>
-      </article>
-      <article class="stat-card">
-        <span>Pending Verification</span>
-        <strong id="pendingWebsites">0</strong>
-        <small>Awaiting verification</small>
-      </article>
-    </section>
-
-    <section class="panel" id="add-website">
-      <div class="panel-heading">
-        <div>
-          <p class="eyebrow">WEBSITE MANAGEMENT</p>
-          <h2>Add a New Website</h2>
-          <p class="muted">Enter your website details to list it on PublishMedia.</p>
-        </div>
-        <span class="step-tag">STEP 01</span>
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="loginTab">Login</button>
+        <button type="button" class="auth-tab" id="signupTab">Create Account</button>
       </div>
 
-      <form id="websiteForm">
-        <div class="form-grid">
-          <label>
-            Website Name *
-            <input id="siteName" type="text" placeholder="e.g. Tech News Daily" required>
-          </label>
-          <label>
-            Website URL *
-            <input id="siteUrl" type="url" placeholder="https://example.com" required>
-          </label>
-          <label>
-            Website Niche *
-            <select id="siteNiche" required>
-              <option value="">Select niche</option>
-              <option>Technology</option>
-              <option>Business</option>
-              <option>Health</option>
-              <option>Finance</option>
-              <option>Education</option>
-              <option>Travel</option>
-              <option>Lifestyle</option>
-              <option>News</option>
-              <option>Other</option>
-            </select>
-          </label>
-          <label>
-            Monthly Traffic
-            <input id="siteTraffic" type="number" min="0" placeholder="e.g. 10000">
-          </label>
-          <label>
-            Guest Post Price (USD)
-            <input id="sitePrice" type="number" min="0" placeholder="e.g. 50">
-          </label>
-          <label>
-            Link Insertion Price (USD)
-            <input id="linkPrice" type="number" min="0" placeholder="e.g. 30">
-          </label>
-        </div>
+      <form id="authForm">
+        <label id="nameLabel" class="hidden">
+          Full Name
+          <input id="fullName" type="text" placeholder="Your name">
+        </label>
 
-        <div class="notice">
-          <strong>Website ownership verification</strong>
-          <p>After adding your website, you will receive a unique verification instruction. You will need to place a verification meta tag on your website before it can be approved for the marketplace.</p>
-          <span>New websites will initially have Pending status.</span>
-        </div>
+        <label>
+          Email Address
+          <input id="authEmail" type="email" placeholder="you@example.com" required>
+        </label>
 
-        <button class="primary-btn submit-btn" type="submit">Add Website →</button>
-        <p id="formMessage" class="form-message" aria-live="polite"></p>
+        <label>
+          Password
+          <input id="authPassword" type="password" placeholder="At least 6 characters" minlength="6" required>
+        </label>
+
+        <button class="primary-btn auth-submit" id="authSubmit" type="submit">Login</button>
+        <p id="authMessage" class="form-message" aria-live="polite"></p>
       </form>
-    </section>
+    </div>
+  </section>
 
-    <section class="panel" id="websites">
-      <div class="panel-heading list-heading">
-        <div>
-          <p class="eyebrow">YOUR INVENTORY</p>
-          <h2>My Websites</h2>
-          <p class="muted">Manage the websites you have submitted.</p>
+  <!-- Publisher Dashboard -->
+  <div id="dashboardApp" class="hidden dashboard-layout">
+
+    <aside class="sidebar">
+      <a class="logo" href="#">Publish<span>Media</span></a>
+      <p class="side-label">WORKSPACE</p>
+      <a class="nav active" href="#">▦ &nbsp; Dashboard</a>
+      <a class="nav" href="#websites">▣ &nbsp; My Websites</a>
+      <a class="nav" href="#add-website">＋ &nbsp; Add Website</a>
+      <a class="nav" href="#">▤ &nbsp; Orders</a>
+      <a class="nav" href="#">＄ &nbsp; Earnings</a>
+
+      <div class="side-bottom">
+        <p class="side-label">ACCOUNT</p>
+        <button class="nav logout-btn" id="logoutBtn" type="button">↪ &nbsp; Logout</button>
+        <div class="profile">
+          <div class="avatar">P</div>
+          <div>
+            <strong id="profileName">Publisher</strong>
+            <small id="profileEmail">Publisher Account</small>
+          </div>
         </div>
-        <span class="count" id="websiteCount">0 websites</span>
       </div>
+    </aside>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>WEBSITE</th>
-              <th>NICHE</th>
-              <th>TRAFFIC</th>
-              <th>PRICE</th>
-              <th>STATUS</th>
-              <th>ACTION</th>
-            </tr>
-          </thead>
-          <tbody id="websiteList">
-          </tbody>
-        </table>
-      </div>
-      <div class="empty-state" id="emptyState">
-        <div class="empty-icon">▣</div>
-        <h3>No websites added yet</h3>
-        <p>Add your first website to get started.</p>
-      </div>
-    </section>
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">PUBLISHER PANEL</p>
+          <h1>Dashboard</h1>
+        </div>
+        <div class="top-right">
+          <span class="status-dot"></span> Account active
+          <div class="avatar">P</div>
+        </div>
+      </header>
 
-    <footer>© 2026 PublishMedia. All rights reserved.</footer>
-  </main>
+      <section class="welcome">
+        <div>
+          <p class="eyebrow light">WELCOME TO PUBLISHMEDIA</p>
+          <h2>Grow your publishing business.</h2>
+          <p>Add your websites, manage orders and connect with advertisers.</p>
+        </div>
+        <a class="primary-btn" href="#add-website">＋ Add Website</a>
+      </section>
 
-  <script src="script.js"></script>
+      <section class="stats">
+        <article class="stat-card">
+          <span>Total Websites</span>
+          <strong id="totalWebsites">0</strong>
+          <small>Your added websites</small>
+        </article>
+        <article class="stat-card">
+          <span>Verified Websites</span>
+          <strong id="verifiedWebsites">0</strong>
+          <small>Ownership confirmed</small>
+        </article>
+        <article class="stat-card">
+          <span>Pending Verification</span>
+          <strong id="pendingWebsites">0</strong>
+          <small>Awaiting verification</small>
+        </article>
+      </section>
+
+      <section class="panel" id="add-website">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">WEBSITE MANAGEMENT</p>
+            <h2>Add a New Website</h2>
+            <p class="muted">Enter your website details to list it on PublishMedia.</p>
+          </div>
+          <span class="step-tag">STEP 01</span>
+        </div>
+
+        <form id="websiteForm">
+          <div class="form-grid">
+            <label>
+              Website Name *
+              <input id="siteName" type="text" placeholder="e.g. Tech News Daily" required>
+            </label>
+            <label>
+              Website URL *
+              <input id="siteUrl" type="url" placeholder="https://example.com" required>
+            </label>
+            <label>
+              Website Niche *
+              <select id="siteNiche" required>
+                <option value="">Select niche</option>
+                <option>Technology</option>
+                <option>Business</option>
+                <option>Health</option>
+                <option>Finance</option>
+                <option>Education</option>
+                <option>Travel</option>
+                <option>Lifestyle</option>
+                <option>News</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label>
+              Monthly Traffic
+              <input id="siteTraffic" type="number" min="0" placeholder="e.g. 10000">
+            </label>
+            <label>
+              Guest Post Price (USD)
+              <input id="sitePrice" type="number" min="0" step="0.01" placeholder="e.g. 50">
+            </label>
+            <label>
+              Link Insertion Price (USD)
+              <input id="linkPrice" type="number" min="0" step="0.01" placeholder="e.g. 30">
+            </label>
+          </div>
+
+          <div class="notice">
+            <strong>Website ownership verification</strong>
+            <p>After adding your website, you will receive a unique verification instruction. You will need to place a verification meta tag on your website before it can be approved for the marketplace.</p>
+            <span>New websites will initially have Pending status.</span>
+          </div>
+
+          <button class="primary-btn submit-btn" id="addWebsiteBtn" type="submit">Add Website →</button>
+          <p id="formMessage" class="form-message" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="panel" id="websites">
+        <div class="panel-heading list-heading">
+          <div>
+            <p class="eyebrow">YOUR INVENTORY</p>
+            <h2>My Websites</h2>
+            <p class="muted">Manage the websites you have submitted.</p>
+          </div>
+          <span class="count" id="websiteCount">0 websites</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>WEBSITE</th>
+                <th>NICHE</th>
+                <th>TRAFFIC</th>
+                <th>PRICE</th>
+                <th>STATUS</th>
+                <th>ACTION</th>
+              </tr>
+            </thead>
+            <tbody id="websiteList"></tbody>
+          </table>
+        </div>
+
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon">▣</div>
+          <h3>No websites added yet</h3>
+          <p>Add your first website to get started.</p>
+        </div>
+      </section>
+
+      <footer>© 2026 PublishMedia. All rights reserved.</footer>
+    </main>
+  </div>
+
+  <script type="module" src="script.js"></script>
 </body>
 </html>
